@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: yubi-voice-safety-audit
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: MODEL_BACKEND
+        value: hybrid_local
+      - key: DATABASE_URL
+        value: sqlite:///./storage/voice_audit.db
+      - key: LOG_LEVEL
+        value: INFO

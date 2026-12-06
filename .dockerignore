@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.gitignore
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local
+logs/
+storage/
+artifacts/
+reports_output/
+start_app.bat

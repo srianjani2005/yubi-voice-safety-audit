@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yubi Voice Agent Safety & Invariant Verification</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M16 6l8 4v6c0 5.2-3.4 9.7-8 11-4.6-1.3-8-5.8-8-11v-6l8-4z' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="static/styles.css?v=3" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0b1020;
+        color: #eef2ff;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .boot-fallback {
+        max-width: 720px;
+        margin: 48px auto;
+        padding: 24px;
+        background: #161f3a;
+        border: 1px solid #263357;
+        border-radius: 12px;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot-fallback" id="boot-status">
+        Loading Yubi Voice Agent Safety &amp; Invariant Verification Dashboard...
+      </div>
+    </div>
+    <noscript>
+      <div class="boot-fallback">
+        JavaScript is required to render the Yubi Voice Safety Monitoring Dashboard.
+      </div>
+    </noscript>
+    <script>
+      window.__yubiBootErrors = [];
+      function __showBootError(msg) {
+        window.__yubiBootErrors.push(msg);
+        var el = document.getElementById("boot-status");
+        if (el) {
+          el.style.borderColor = "rgba(239, 68, 68, 0.5)";
+          el.innerHTML =
+            "<strong>Dashboard failed to initialize:</strong><br/>" +
+            window.__yubiBootErrors
+              .map(function (m) {
+                return String(m).replace(/</g, "&lt;");
+              })
+              .join("<br/>") +
+            "<br/><br/>Ensure the FastAPI server is running (<code>python -m src.main --seed</code>) and open <code>http://127.0.0.1:8000</code>.";
+        }
+      }
+      window.addEventListener("error", function (ev) {
+        if (!window.__yubiAppMounted) {
+          var targetSrc = ev && ev.target && (ev.target.src || ev.target.href);
+          __showBootError(targetSrc ? "Failed to load asset: " + targetSrc : ev.message || "Script error");
+        }
+      }, true);
+    </script>
+    <script src="static/vendor/react.production.min.js"></script>
+    <script src="static/vendor/react-dom.production.min.js"></script>
+    <script src="static/app.js?v=3"></script>
+  </body>
+</html>
